@@ -1304,21 +1304,24 @@ body.noscroll{overflow:hidden}
 .rowf .rc{width:18px;height:18px;color:var(--muted);flex:none}
 .rowf .neg,.fundr .neg{color:var(--out)}
 .rgrp{display:flex;flex-direction:column;gap:8px}
-.rolls{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
-.rolls.rd{grid-template-columns:1.35fr 1.35fr .9fr}
-.rolls::before{content:"";position:absolute;left:4px;right:4px;top:40px;height:40px;border-radius:10px;background:var(--accent-soft)}
-.rwh{position:relative;height:120px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:40px 0;box-sizing:border-box;-webkit-mask-image:linear-gradient(rgba(0,0,0,.15),#000 36%,#000 64%,rgba(0,0,0,.15));mask-image:linear-gradient(rgba(0,0,0,.15),#000 36%,#000 64%,rgba(0,0,0,.15));touch-action:pan-y}
+.rrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;min-height:48px;padding:3px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.rrow .rl{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+.rrow .rl .link{min-width:32px;min-height:40px;font-size:18px;line-height:1}
+.rrow .rc{width:18px;height:18px;color:var(--muted)}
+.rolls{position:relative;height:40px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.rolls.up{z-index:30}
+.rwh{position:relative;top:-80px;height:200px;box-sizing:border-box;padding:80px 0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;touch-action:pan-y;overscroll-behavior:contain;clip-path:inset(80px 0);border-radius:14px}
 .rwh::-webkit-scrollbar{display:none}
-.rwh:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:12px}
+.rwh.open{z-index:2;clip-path:inset(-30px);background:linear-gradient(var(--accent-soft),var(--accent-soft)) 0 80px/100% 40px no-repeat,var(--surface);box-shadow:0 0 0 1px var(--line),0 12px 28px rgba(0,0,0,.2)}
+.rwh:focus-visible{outline:0}.rwh:focus-visible .ri.on{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
 .ri{height:40px;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;white-space:nowrap;color:var(--muted);cursor:pointer;user-select:none;-webkit-user-select:none;min-width:0}
+.rrow .ri{justify-content:flex-end}
 .ri b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-.ri small{font-size:12px;font-variant-numeric:tabular-nums}
+.ri small{font-size:13px;font-variant-numeric:tabular-nums;flex:none}
 .ri .dot{width:10px;height:10px;border-radius:50%;flex:none;margin:0}
-.ri .pw{display:flex;flex-direction:column;min-width:0;line-height:1.2}
-.ri.on{color:var(--ink)}.ri.on b{font-weight:800;font-size:16px}
-.rpair{display:flex;gap:10px;align-items:flex-end}.rpair>*{flex:1 1 0;min-width:0}
-.rlab{min-height:28px;display:flex;justify-content:space-between;align-items:center;gap:8px}.rlab .link{font-size:13px;padding:4px 0}
-.fdwrap{display:flex;flex-direction:column;gap:8px}
+.ri .pw{display:flex;align-items:center;gap:8px;min-width:0}
+.ri.on{color:var(--ink)}.ri.on b{font-weight:700}.ri.on small{color:var(--muted)}
+.fdbar .rolls{flex:1;min-width:0;grid-template-columns:1.35fr 1fr 1.05fr}.fdbar .ri{padding:0 2px}
 .rollbox{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);scroll-margin:70px 0 110px;animation:rbIn .18s ease-out}
 .rollbox .link{align-self:center;min-height:40px}
 .rollbox .chips{padding:4px}
@@ -1326,6 +1329,7 @@ body.noscroll{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.rollbox{animation:none}}
 .rowf[aria-expanded="true"]{border-color:var(--accent)}
 .rowf .rc{transition:transform .18s}.rowf[aria-expanded="true"] .rc{transform:rotate(180deg)}
+.qtyr{display:flex;gap:8px;align-items:center}.qtyr .inp{flex:1;min-width:0}.qtyr .rolls{flex:none;width:132px;border-radius:12px;background:var(--surface-2)}
 /* + turns into Simpan */
 .nav .plus.sv,.nav .plus.sv[aria-current="page"]{color:var(--sc)}
 .nav .plus.sv span{background:var(--sc);color:#fff;transition:background-color .2s,opacity .2s,transform .15s}
@@ -1340,6 +1344,8 @@ body.noscroll{overflow:hidden}
 .fundr{display:flex;flex-direction:column;gap:7px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:10px 0 4px}
 .fundr .ft{display:flex;justify-content:space-between;gap:10px}
 .fundr .track,.fundr .fill{display:block}
+/* Catat fits on one screen */
+#view .stack:has(.rrow){gap:10px}
 #ddmenu{position:fixed;z-index:95;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;overflow:auto;overscroll-behavior:contain;box-shadow:0 14px 36px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.06);animation:ddIn .16s cubic-bezier(.2,.8,.2,1);transform-origin:top center}
 #ddmenu.up{transform-origin:bottom center}
 #ddmenu[hidden]{display:none}
@@ -2305,20 +2311,32 @@ function sweepOk(){const a=amountFromField(document.getElementById('sw-amt').val
   S.tx.push({id:uid(),type:'tf',amount:a,desc:'Tabung sisa bulan lalu',cat:'tf',pocket:f,to,co:true,date:todayISO(),ts:now,u:now,by:S.me});save();closeSheet();render();toast(fmtS(a)+' masuk ke '+pname(to));}
 
 /* ---------- roll (wheel) picker for Catat ----------
-   The wheels sit in the form, always on: swipe one and its value applies when it stops. */
+   Each row shows only its current value on one line. The wheel under it is always live: tap it, or swipe it up or
+   down straight away, and the neighbours pop out over the form. The wheel is always 200px tall and merely
+   clipped to one line, so opening it moves nothing on the page and never interrupts the finger. */
 const RH=40;let ROLL=null;
 function rowf(kind,label,val,sub,c){return '<button type="button" class="rowf"'+(c?' style="--c:'+c+'"':'')+' data-act="roll:'+kind+'" aria-expanded="'+(ROLL===kind)+'" aria-label="'+esc(label)+', ubah"><span class="rl">'+label+'</span><span class="rv">'+val+(sub?'<small>'+sub+'</small>':'')+'</span>'+ic('chevd','rc')+'</button>';}
 /* an empty slot in the form; rollSync() fills it */
 const rollBand=k=>'<div class="rolls" data-rolls="'+k+'"></div>';
-const rollField=(k,label,extra)=>'<div class="field"><span class="flabel rlab">'+label+(extra||'')+'</span>'+rollBand(k)+'</div>';
+const rollField=(k,label,extra)=>'<div class="rrow"><span class="rl">'+label+(extra||'')+'</span>'+rollBand(k)+ic('chevd','rc')+'</div>';
+const dateRow=()=>'<div class="fdwrap">'+dateField()+'</div>';
+/* one light tick per value: the app's own haptic when it has it, else the browser's */
+const rollTick=()=>{try{const N=window.KasQuickNative;if(N&&N.tick)N.tick();else if(navigator.vibrate)navigator.vibrate(12);}catch(e){}};
+let ROPEN=null,ROTM=0;
+function rollShow(w){clearTimeout(ROTM);if(ROPEN===w)return;rollHide();ROPEN=w;w.classList.add('open');w.closest('.rolls').classList.add('up');}
+function rollHide(){clearTimeout(ROTM);if(!ROPEN)return;ROPEN.classList.remove('open');const b=ROPEN.closest('.rolls');if(b)b.classList.remove('up');ROPEN=null;}
+/* a tap beside an open wheel only closes it; it doesn't also press what lies there (menu, fields and other wheels excepted) */
+let ROSW=false;
+document.addEventListener('pointerdown',e=>{ROSW=false;if(ROPEN&&!(e.target.closest&&e.target.closest('.rwh')===ROPEN)){ROSW=!e.target.closest('.rwh,.nav,input');rollHide();}},true);
+document.addEventListener('click',e=>{if(ROSW){ROSW=false;e.stopPropagation();e.preventDefault();}},true);
 /* the wheels of each slot: [id, items, value, label, apply] */
 function rollDefs(k){
   const B=balances(),pk=ex=>activePockets().filter(p=>p.id!==ex).map(p=>[p.id,'<span class="dot" style="background:var(--k'+p.k+')"></span><span class="pw"><b>'+esc(p.n)+'</b><small>'+fmtS(B[p.id]||0)+'</small></span>']);
   if(k==='date'){
     const y0=+todayISO().slice(0,4),s=(F.date||todayISO()).split('-').map(Number),ys=[],days=[];for(let y=Math.min(y0-5,s[0]);y<=Math.max(y0+1,s[0]);y++)ys.push([y,'<b>'+y+'</b>']);
-    for(let d=1;d<=dim(s[0]+'-'+pad(s[1]));d++)days.push([d,'<b>'+d+'</b><small>'+HARI[new Date(s[0],s[1]-1,d).getDay()]+'</small>']);
+    for(let d=1;d<=dim(s[0]+'-'+pad(s[1]));d++)days.push([d,'<b>'+HR[new Date(s[0],s[1]-1,d).getDay()]+', '+d+'</b>']);
     const put=(i,v)=>{const x=(F.date||todayISO()).split('-').map(Number);x[i]=+v;x[2]=Math.min(x[2],dim(x[0]+'-'+pad(x[1])));setFDate(x[0]+'-'+pad(x[1])+'-'+pad(x[2]));};
-    return [['d',days,s[2],'Tanggal',v=>put(2,v)],['m',BULAN.map((b,i)=>[i+1,'<b>'+b+'</b>']),s[1],'Bulan',v=>put(1,v)],['y',ys,s[0],'Tahun',v=>put(0,v)]];}
+    return [['d',days,s[2],'Tanggal',v=>put(2,v)],['m',BLN.map((b,i)=>[i+1,'<b>'+b+'</b>']),s[1],'Bulan',v=>put(1,v)],['y',ys,s[0],'Tahun',v=>put(0,v)]];}
   if(k==='pocket'){const b=MODE(),items=pk(b&&BOOKT[F.type]&&!NOBP(F.type)?bookPocket(b):null);if(F.type==='cair')items.push(['__new','<span class="pw"><b>+ Dana '+esc(b.n)+'</b><small>kantong khusus baru</small></span>']);
     return [['p',items,F.pocket,'Kantong',v=>{F.pocket=v;F.pocketManual=true;refreshForm();}]];}
   if(k==='from')return [['a',pk(null),F.pocket,'Dari kantong',v=>{F.pocket=v;F.pocketManual=true;refreshForm();}]];
@@ -2344,11 +2362,11 @@ function rollSync(){
 function wheelBind(w){
   w._b=true;w._i=-1;let tm=0;
   w._mark=j=>{if(j===w._i||!w.children[j])return;const a=w.children[w._i],b=w.children[j];if(a){a.classList.remove('on');a.setAttribute('aria-selected','false');}b.classList.add('on');b.setAttribute('aria-selected','true');w._i=j;};
-  const use=()=>{w._u=true;},settle=()=>{if(w._down){tm=setTimeout(settle,140);return;}w._mv=false;w._u=false;const r=w.children[w._i];if(r&&w.isConnected)w._cb(r.dataset.v);};
-  w.addEventListener('scroll',()=>{if(!w._u)return;const j=clamp(Math.round(w.scrollTop/RH),0,w.children.length-1);w._mv=true;if(j!==w._i){w._mark(j);try{navigator.vibrate&&navigator.vibrate(4);}catch(e){}}clearTimeout(tm);tm=setTimeout(settle,140);},{passive:true});
-  w.addEventListener('touchstart',()=>{w._down=true;use();},{passive:true});['touchend','touchcancel'].forEach(n=>w.addEventListener(n,()=>{w._down=false;},{passive:true}));
+  const use=()=>{w._u=true;},settle=()=>{if(w._down){tm=setTimeout(settle,140);return;}w._mv=false;w._u=false;clearTimeout(ROTM);if(ROPEN===w)ROTM=setTimeout(rollHide,450);const r=w.children[w._i];if(r&&w.isConnected)w._cb(r.dataset.v);};
+  w.addEventListener('scroll',()=>{if(!w._u)return;rollShow(w);const j=clamp(Math.round(w.scrollTop/RH),0,w.children.length-1);w._mv=true;if(j!==w._i){w._mark(j);rollTick();}clearTimeout(tm);tm=setTimeout(settle,140);},{passive:true});
+  w.addEventListener('touchstart',()=>{w._down=true;clearTimeout(ROTM);use();},{passive:true});['touchend','touchcancel'].forEach(n=>w.addEventListener(n,()=>{w._down=false;},{passive:true}));
   w.addEventListener('pointerdown',use);w.addEventListener('wheel',use,{passive:true});
-  w.addEventListener('click',e=>{const r=e.target.closest('.ri');if(r){use();w.scrollTo({top:[...w.children].indexOf(r)*RH,behavior:RM?'auto':'smooth'});}});
+  w.addEventListener('click',e=>{const r=e.target.closest('.ri');if(ROPEN!==w){rollShow(w);return;}if(r&&[...w.children].indexOf(r)===w._i){rollHide();return;}if(r){use();w.scrollTo({top:[...w.children].indexOf(r)*RH,behavior:RM?'auto':'smooth'});}});
   w.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();use();w.scrollTo({top:clamp(w._i+d,0,w.children.length-1)*RH});}});
 }
 function rollClose(){if(!ROLL)return;ROLL=null;const b=document.getElementById('rollbox');if(b)b.remove();document.querySelectorAll('[data-act^="roll:"][aria-expanded="true"]').forEach(x=>x.setAttribute('aria-expanded','false'));}
@@ -2689,7 +2707,7 @@ function dateField(){
   const gap=Math.round((parseISO(t)-d)/864e5),rel=gap===0?'':gap===1?'Kemarin':gap===-1?'Besok':gap>1&&gap<7?gap+' hari lalu':'';
   return '<div class="fdate" id="fdatebox"><input type="hidden" id="fdate" value="'+s+'">'+
    '<div class="fdbar">'+
-   '<button class="fdlbl" data-act="fdcal" aria-expanded="'+!!F.calOpen+'" aria-label="Pilih tanggal, sekarang '+full+'">'+ic('cal')+'<span><b>'+full+'</b>'+(rel?'<small>'+rel+'</small>':'')+'</span></button>'+
+   (QUICK?'<button class="fdlbl" data-act="fdcal" aria-expanded="'+!!F.calOpen+'" aria-label="Pilih tanggal, sekarang '+full+'">'+ic('cal')+'<span><b>'+full+'</b>'+(rel?'<small>'+rel+'</small>':'')+'</span></button>':'<button class="ib" data-act="fdcal" aria-expanded="'+!!F.calOpen+'" aria-label="Buka kalender, sekarang '+full+'">'+ic('cal')+'</button>'+rollBand('date'))+
    '<button class="fdtoday" data-act="fdtoday" aria-pressed="'+(s===t)+'">Hari ini</button></div>'+
    (F.calOpen?calGrid(s):'')+'</div>';
 }
@@ -2702,7 +2720,9 @@ function calGrid(sel){
   return h+'</div></div>';
 }
 function setFDate(s){F.date=s;F.calM=mkey(s);redrawDate();}
-function redrawDate(){const b=document.getElementById('fdatebox');if(!b)return;const t=document.createElement('div');t.innerHTML=dateField();b.replaceWith(t.firstChild);const w=document.querySelector('.fdwrap .rolls');if(w)w.hidden=!!F.calOpen;if(!QUICK)rollSync();}
+function redrawDate(){const b=document.getElementById('fdatebox');if(!b)return;
+  if(!QUICK&&!F.calOpen&&b.querySelector('.rwh')&&!b.querySelector('.cal')){const s=F.date||todayISO();document.getElementById('fdate').value=s;b.querySelector('.fdtoday').setAttribute('aria-pressed',s===todayISO());rollSync();return;}
+  const t=document.createElement('div');t.innerHTML=dateField();b.replaceWith(t.firstChild);if(!QUICK)rollSync();}
 function vAdd(){
   const mb0=MODE();
   if(mb0&&(BOOKT[F.type]||bkind(mb0)!=='usaha')){if(!BOOKT[F.type]||!bookActs(mb0).some(x=>x[0]===F.type))F=newForm(defaultAddType(),{date:F.date});return vBookAdd(mb0);}
@@ -2716,15 +2736,15 @@ function vAdd(){
   const recentH=recent.length?'<section><h2 style="margin-bottom:8px">Baru kamu catat</h2><div class="list">'+recent.map(txRow).join('')+'</div></section>':'';
   const Q=!!QUICK;
   if(ty==='tf')return '<section class="card stack">'+seg+amt+
-      '<div class="rgrp">'+(Q?pocketChips('ffrom',F.pocket,'ffrom',B,null,amount,true)+pocketChips('fto',F.to,'fto',B,F.pocket,0,false):'<div class="rpair">'+rollField('from','Dari kantong')+rollField('to','Ke kantong')+'</div>')+'</div>'+
-      '<div id="fwarn">'+fundsWarn(B)+'</div>'+'<div class="fdwrap">'+dateField()+'<div class="rolls rd" data-rolls="date"'+(F.calOpen?' hidden':'')+'></div></div>'+desc+'</section>'+recentH;
+      '<div class="rgrp">'+(Q?pocketChips('ffrom',F.pocket,'ffrom',B,null,amount,true)+pocketChips('fto',F.to,'fto',B,F.pocket,0,false):'<div class="rgrp">'+rollField('from','Dari kantong')+rollField('to','Ke kantong')+'</div>')+'</div>'+
+      '<div id="fwarn">'+fundsWarn(B)+'</div>'+dateRow()+desc+'</section>'+recentH;
   const cty=F.biz?(ty==='in'?'bin':'bout'):ty,ai=F.ai,list=CATS[cty];
   const aiLine=ai&&ai.conf>0?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>AI menebak <b>'+esc(cat(cty,ai.best).n)+'</b> · '+Math.round(ai.conf*100)+'% yakin</span>'
     :'<span class="muted">Ketik keterangan, AI akan memilih kategori dan kantong. Bisa langsung tulis nominal, misal <b>bakso 15rb</b>.</span>';
   const tabHint=!F.biz&&ty==='out'&&F.cat==='tabungan'&&activePockets().some(p=>p.save)?'<div class="ai"><span>Menabung ke kantong sendiri? Pakai <b>Pindah</b> supaya saldonya tetap terhitung.</span><button class="link" data-act="ftype:tf">Jadikan pindah</button></div>':'';
-  return (MODE()?modeBanner(MODE()):'')+'<section class="card stack">'+seg+(ty==='out'&&modOn('struk')?scanBlock():'')+(ty==='in'&&!F.biz&&modOn('utang')?'<div class="ai"><span>Dapat uang dari <b>gadai emas</b> atau pinjaman? Itu utang, bukan pemasukan.</span><button class="link" data-act="gadai">Catat sebagai gadai</button></div>':'')+'<div class="fdwrap">'+dateField()+'<div class="rolls rd" data-rolls="date"'+(F.calOpen?' hidden':'')+'></div></div>'+desc+amt+(modOn('usaha')?'<div class="field"><span class="flabel">'+HOMEN()+' atau usaha</span><div class="chips" id="fbiz">'+bizChips()+'</div></div>':'')+evField()+'<div class="ai" id="fai">'+aiLine+'</div>'+
+  return (MODE()?modeBanner(MODE()):'')+'<section class="card stack">'+seg+(ty==='out'&&modOn('struk')?scanBlock():'')+(ty==='in'&&!F.biz&&modOn('utang')?'<div class="ai"><span>Dapat uang dari <b>gadai emas</b> atau pinjaman? Itu utang, bukan pemasukan.</span><button class="link" data-act="gadai">Catat sebagai gadai</button></div>':'')+dateRow()+desc+amt+(modOn('usaha')?'<div class="field"><span class="flabel">'+HOMEN()+' atau usaha</span><div class="chips" id="fbiz">'+bizChips()+'</div></div>':'')+evField()+'<div class="ai" id="fai">'+aiLine+'</div>'+
     '<div class="rgrp">'+(Q?'<div class="chips" id="fcats">'+catChips(cty)+'</div>':'<div id="fcats">'+(F.cat?rowf('cat','Kategori','<b>'+ic(catIc(cty,F.cat))+esc(cat(cty,F.cat).n)+'</b>'+(ai&&ai.conf>0&&ai.best===F.cat?'<span class="tag">AI</span>':''),'',ccolor(cty,F.cat)):rowf('cat','Kategori','<b class="muted">Pilih kategori</b>'))+'</div>')+
-    (Q?'<div id="fforw"></div>'+pocketChips('fpk',F.pocket,'fpk',B,null,amount,ty==='out'):'<div class="rpair"><div id="fforw"'+(ty==='out'&&!F.biz&&(!SOLO()||people().length)?'':' hidden')+'>'+rollField('for','Untuk siapa','<button type="button" class="link" data-act="newperson" aria-label="Tambah anggota keluarga">+ Anggota</button>')+'</div><div>'+rollField('pocket',ty==='out'?'Ambil dari':'Masuk ke')+'</div></div>')+'</div>'+
+    (Q?'<div id="fforw"></div>'+pocketChips('fpk',F.pocket,'fpk',B,null,amount,ty==='out'):'<div id="fforw"'+(ty==='out'&&!F.biz&&(!SOLO()||people().length)?'':' hidden')+'>'+rollField('for','Untuk siapa','<button type="button" class="link" data-act="newperson" aria-label="Tambah anggota keluarga">+</button>')+'</div>'+rollField('pocket',ty==='out'?'Ambil dari':'Masuk ke'))+'</div>'+
     '<div id="ftab">'+tabHint+'</div>'+
     '<div id="fwarn">'+fundsWarn(B)+'</div><div id="fhide">'+hideToggle()+'</div></section>'+recentH;
 }
@@ -4728,12 +4748,12 @@ function vBookAdd(b){
   const note={bayar:'Mengurangi sisa utang dan dihitung sebagai pengeluaran.',cair:'Tidak dihitung pemasukan. Sisa utang bertambah. Simpan di kantong khusus supaya pemakaiannya terlihat.',tebus:'Mengurangi sisa utang. Tidak dihitung pengeluaran, karena uang pinjamannya dulu juga bukan pemasukan.',ujrah:'Biaya sewa modal atau bunga. Dihitung pengeluaran, tidak mengurangi sisa utang.',beri:'Tidak dihitung pengeluaran. Tercatat sebagai uang yang dipinjam orang.',kembali:'Tidak dihitung pemasukan.'}[ty];
   const amtInit=ty==='bayar'&&b.inst?' value="'+NF.format(b.inst)+'"':'';
   const amt='<div class="field"><label for="famt">'+(ty==='beli'||ty==='jual'?'Total rupiah':'Nominal')+'</label><input class="inp amt" id="famt" inputmode="numeric" autocomplete="off" placeholder="Rp 0"'+amtInit+'><span class="err" id="ferr" hidden></span>'+(note?'<span class="hint">'+note+'</span>':'')+'</div>';
-  const qty=(ty==='beli'||ty==='jual')?'<div class="field"><label for="fqty">Jumlah ('+esc(unit)+')</label><input class="inp" id="fqty" inputmode="decimal" autocomplete="off" placeholder="contoh: 0,5">'+rollBand('qty')+'<span class="hint" id="fqhint">'+qtyHint(b)+'</span></div>':'';
+  const qty=(ty==='beli'||ty==='jual')?'<div class="field"><label for="fqty">Jumlah ('+esc(unit)+')</label><div class="qtyr"><input class="inp" id="fqty" inputmode="decimal" autocomplete="off" placeholder="contoh: 0,5">'+rollBand('qty')+'</div><span class="hint" id="fqhint">'+qtyHint(b)+'</span></div>':'';
   const src=PAYF[ty]?F.pocket:RECVF[ty]?null:inward?F.pocket:bp,sb=B[src]||0;
   const warn=src&&F._amt>sb?'<div class="warnline">Saldo '+esc(pname(src))+' tinggal '+fmt(sb)+'. Kantong ini akan minus '+fmt(F._amt-sb)+'.</div>':'';
   const pk=(!nobp?(bp?'<p class="hint">'+(inward?'Masuk ke':'Diambil dari')+' kantong <b>'+esc(pname(bp))+'</b>.</p>':'<p class="warnline">Pilih kantongnya dulu lewat tombol Ubah di bagian bawah.</p>'):'');
   const desc='<div class="field"><label for="fdesc">Keterangan <span class="hint">(boleh kosong)</span></label><input class="inp" id="fdesc" autocomplete="off" placeholder="'+esc(labels[0])+'"></div>';
-  return modeBanner(b)+'<section class="card stack">'+bookSeg(b)+amt+qty+rollField('pocket',labels[1])+'<div id="fpkw">'+pk+'</div><div id="fwarn">'+warn+'</div>'+'<div class="fdwrap">'+dateField()+'<div class="rolls rd" data-rolls="date"'+(F.calOpen?' hidden':'')+'></div></div>'+desc+'</section>';
+  return modeBanner(b)+'<section class="card stack">'+bookSeg(b)+amt+qty+rollField('pocket',labels[1])+'<div id="fpkw">'+pk+'</div><div id="fwarn">'+warn+'</div>'+dateRow()+desc+'</section>';
 }
 function qtyHint(b){const pr=curPrice(b),u=b.unit||'gram';if(F._qty&&F._amt)return 'Harga per '+u+': '+fmt(F._amt/F._qty)+(pr?' · acuan hari ini '+fmt(pr):'');return pr?'Harga acuan hari ini '+fmt(pr)+'/'+u+'. Isi jumlahnya, totalnya terisi otomatis.':'Isi jumlah dan total rupiah sesuai struk.';}
 function bookRefresh(){const b=MODE();if(!b)return;const fa=document.getElementById('famt'),fq=document.getElementById('fqty');
@@ -4928,7 +4948,7 @@ function scanBtns(again){return '<div class="scanbtns'+(again?' sm':'')+'"><labe
 function scanBlock(){
   const s=F.scan,th=s&&s.photo?'<img class="scanth" src="'+s.photo+'" alt="Foto nota">':'<span class="scanth"></span>';
   let h;
-  if(!s)h=scanBtns(false)+'<p class="hint">Foto nota belanja, toko, total dan tanggalnya terisi sendiri.</p>';
+  if(!s)h=scanBtns(false);
   else if(s.busy)h='<div class="scan" aria-live="polite">'+th+'<div class="sd"><b>Membaca nota…</b><small id="scanstage">'+esc(s.stage)+'</small><div class="track"><div class="fill" id="scanbar" style="width:'+(s.pct||0)+'%"></div></div></div></div>';
   else if(s.err)h='<div class="scan">'+th+'<div class="sd"><b>Belum terbaca</b><small>'+esc(s.err)+'</small></div><button class="ib" data-act="scanx" aria-label="Tutup hasil scan">'+X_ICON+'</button></div>'+scanBtns(true);
   else{const r=s.r,dt=r.date?parseISO(r.date):null,sub=[r.shop||'Nama toko tidak terbaca',dt?dt.getDate()+' '+BLN[dt.getMonth()]+' '+dt.getFullYear():''].filter(Boolean).join(' · ');
